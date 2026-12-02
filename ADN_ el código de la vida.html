@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>ADN: el código de la vida</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;800&family=Orbitron:wght@600;800&display=swap">
+<style>
+:root{--cy:#3ee0ff;--A:#ff4d6d;--T:#ffd23f;--C:#3ee0ff;--G:#5bea6f;--U:#c792ff;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(circle at 50% 0,#1b2a9a,#070a2c 65%);color:#fff;font:17px/1.55 "DM Sans",system-ui,sans-serif;display:grid;grid-template-rows:1fr auto;height:100vh;height:100dvh;overflow:hidden}
+.stage{padding:max(10px,env(safe-area-inset-top)) 12px 6px;min-height:0;display:flex}
+.book{position:relative;width:100%;max-width:1000px;height:100%;max-height:800px;margin:auto;perspective:2400px}
+.pg{position:absolute;inset:0;background:linear-gradient(160deg,#141a66,#0a0e3d);border:1px solid #3ee0ff55;border-radius:6px 22px 22px 6px;box-shadow:0 24px 60px #000a;transform-origin:left center;-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:transform .9s cubic-bezier(.55,.05,.25,1);overflow:hidden}
+.pg::before{content:"";position:absolute;inset:0 auto 0 0;width:22px;background:linear-gradient(90deg,#0009,transparent);z-index:2;pointer-events:none}
+.pg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000b,transparent 70%);opacity:0;transition:opacity .9s;pointer-events:none;z-index:3}
+.pg.fl{transform:rotateY(-180deg);pointer-events:none}.pg.fl::after{opacity:1}
+.in{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:26px 7% 40px 9%}
+h1,h2,h3{font-family:Orbitron,sans-serif;margin:0}
+h1{font-weight:800;font-size:clamp(34px,6vw,64px);line-height:1.05;background:linear-gradient(90deg,#fff,#3ee0ff 60%,#5bea6f);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-weight:800;font-size:clamp(22px,4.2vw,38px);line-height:1.1;margin-bottom:10px;background:linear-gradient(90deg,#fff,#3ee0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+h3{font-size:16px;margin-bottom:4px;color:#3ee0ff}
+p{max-width:64ch;margin:.5em 0}.mut{color:#b4bfff}
+.c{background:#ffffff12;border:1px solid #3ee0ff44;border-radius:16px;padding:16px}
+.row{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin:16px 0}
+.b{font:700 16px "DM Sans";color:#06103a;background:var(--cy);border:0;border-radius:12px;min-height:44px;padding:10px 18px;cursor:pointer;box-shadow:0 0 20px #3ee0ff66}
+.b:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.o{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;font:800 18px Orbitron;color:#0d0d24;flex:none}
+.A{background:var(--A)}.T{background:var(--T)}.C{background:var(--C)}.G{background:var(--G)}.U{background:var(--U)}
+.tag{display:inline-flex;gap:8px;align-items:center;border:1px solid #3ee0ff;color:#3ee0ff;background:#3ee0ff14;padding:5px 12px;border-radius:999px;font:600 11px Orbitron;letter-spacing:.12em;margin-bottom:16px}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:#5bea6f;box-shadow:0 0 10px #5bea6f;animation:bl 1.2s infinite}@keyframes bl{50%{opacity:.2}}
+.cov{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;align-items:center}
+.cov{background:radial-gradient(circle at 75% 45%,#3ee0ff22,transparent 55%)}.cov svg{width:100%;max-height:calc(100% - 20px)}
+.hud{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0;max-width:400px}
+.hud div{border-left:2px solid #3ee0ff;padding-left:10px;font-size:14px;line-height:1.3;color:#b4bfff}
+.hud b{display:block;font:800 20px Orbitron;color:#3ee0ff}
+.hint{font-size:14px;color:#b4bfff}
+.big{font:800 clamp(26px,5vw,40px) Orbitron;color:#3ee0ff;display:block}
+.st{text-align:left;color:#fff;font:inherit;cursor:pointer;min-height:44px}.st small{color:#b4bfff;font-size:14px}
+svg{display:block}.lb{fill:#fff;font:700 13px "DM Sans"}.lb.s{font-weight:400;font-size:12px}.ln{stroke:#fff;stroke-width:1.5;fill:none}
+.zc{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:center}
+#zs g{transform-origin:100px 100px;animation:zin .5s cubic-bezier(.3,1.5,.5,1)}@keyframes zin{from{transform:scale(.3);opacity:0}}
+input[type=range]{width:100%;height:44px;accent-color:#3ee0ff;margin-top:12px}
+.zl{display:flex;justify-content:space-between;font-size:13px;color:#b4bfff}
+.bt{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.bt button{font:800 28px Orbitron;color:#0d0d24;border:3px solid transparent;border-radius:14px;min-height:56px;cursor:pointer}
+.bt button[aria-pressed=true]{border-color:#fff;transform:scale(1.06)}
+.str{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}.str .o{width:38px;height:38px;font-size:16px}
+.cd{display:inline-block;text-align:center;background:#ffffff18;border:1px solid #3ee0ff55;border-radius:10px;padding:4px 8px;margin:0 6px 6px 0;font:700 13px Orbitron}.cd small{display:block;color:#5bea6f;font:600 12px "DM Sans"}
+input[type=text]{font:800 22px "DM Sans";letter-spacing:.2em;text-transform:uppercase;width:100%;max-width:420px;min-height:48px;padding:8px 14px;border-radius:12px;border:2px solid #3ee0ff;background:#06103a;color:#fff}
+.ky{display:flex;gap:2px;align-items:flex-end;flex-wrap:wrap;min-height:190px}
+.k{display:flex;gap:2px;align-items:flex-end;background:none;border:0;padding:4px 3px;min-width:32px;min-height:44px;cursor:pointer}
+.k i{width:8px;border-radius:5px;background:#3ee0ff}.k.on i{background:#ffd23f}
+.pk{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.pk button{background:#ffffff18;color:#fff;border:1px solid #3ee0ff66;border-radius:12px;min-height:44px;padding:8px 14px;font:700 14px "DM Sans";cursor:pointer}.pk button[aria-pressed=true]{background:#3ee0ff;color:#06103a}
+details{background:#ffffff12;border:1px solid #3ee0ff44;border-radius:14px;padding:12px 16px;margin-bottom:10px}
+summary{cursor:pointer;font:800 18px Orbitron;color:#ffd23f;min-height:32px}details[open] summary{margin-bottom:6px}
+.fc{position:relative;height:150px;padding:0;background:none;border:0;perspective:700px;color:#fff;font:inherit;text-align:left;cursor:pointer}
+.fc span{position:absolute;inset:0;border-radius:16px;padding:16px;-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:transform .6s;border:1px solid #3ee0ff66}
+.f1{background:#1b2fd0}.f2{background:#0b6b55;transform:rotateY(180deg)}.fc.on .f1{transform:rotateY(-180deg)}.fc.on .f2{transform:none}
+.bar{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.bar button{min-width:52px;min-height:48px;border-radius:14px;border:1px solid #3ee0ff77;background:#ffffff14;color:#fff;font:700 20px "DM Sans";cursor:pointer}
+.bar button:disabled{opacity:.3}.bar #mn{font-size:15px;padding:0 18px}
+#pc{min-width:70px;text-align:center;font:600 14px Orbitron;color:#b4bfff}
+#pr{position:absolute;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,#3ee0ff,#5bea6f);transition:width .6s}
+#menu{position:fixed;inset:0;background:#05061fe6;z-index:200;display:none;overflow:auto;padding:max(20px,env(safe-area-inset-top)) 20px 20px}
+#menu.on{display:block}#menu div{max-width:520px;margin:auto}#menu button{display:block;width:100%;text-align:left;background:#ffffff14;border:1px solid #3ee0ff66;border-radius:12px;color:#fff;font:700 17px "DM Sans";padding:12px 16px;margin:8px 0;min-height:48px;cursor:pointer}
+.tip{display:inline-flex;align-items:center;gap:8px;color:#ffd23f;background:#ffd23f1a;border:1px dashed #ffd23f;border-radius:999px;padding:6px 14px;font:700 14px "DM Sans";margin:8px 0;max-width:100%}.pulse{outline:2px dashed #ffd23f;outline-offset:3px;animation:pl 1.4s ease-in-out infinite}@keyframes pl{50%{transform:scale(1.04)}}.tm{width:100%;max-width:340px;margin:8px auto 10px;border-radius:12px;background:#ffffff0d}
+@media (max-width:760px){.cov{grid-template-columns:1fr}.cov svg{max-height:34vh}.zc{grid-template-columns:1fr}#zs{max-height:200px;margin:auto}.stage{padding-inline:6px}.in{padding:22px 6% 40px 8%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.pg{transition-duration:.01s}}
+</style></head><body>
+<div class="stage"><div class="book" id="bk">
+
+<section class="pg" data-t="Portada"><div class="in cov">
+ <div><span class="tag">GENOMA HUMANO · SECUENCIA EN VIVO</span><h1>ADN: el código de la vida</h1>
+ <p style="font-size:19px;font-weight:600">Un libro interactivo: toca, desliza y gira la molécula.</p>
+ <div class="hud"><div><b>3,000 M</b>pares de bases</div><div><b>~20,000</b>genes</div><div><b>46</b>cromosomas</div><div><b>A·T·C·G</b>las 4 bases</div></div>
+ <p><button class="b" data-go="1">Abrir el libro</button></p><p class="tip">👉 Pasa la hoja: desliza, usa ← → o toca › abajo</p><p class="hint">Donde veas 👆 puedes tocar o arrastrar.</p></div>
+ <svg id="h0" viewBox="0 0 360 640" role="img" aria-label="Doble hélice de ADN girando"></svg>
+</div></section>
+
+<section class="pg" data-t="¿Qué es el ADN?"><div class="in">
+ <h2>¿Qué es el ADN?</h2>
+ <p>El ácido desoxirribonucleico (ADN) contiene la información genética de los seres vivos: instrucciones que determinan muchas de las características y funciones del organismo. En los humanos está sobre todo en el núcleo de las células, organizado en cromosomas.</p>
+ <p>El genoma humano es el conjunto completo de esa información.</p><p class="tip">👆 Toca cada tarjeta para ver más</p>
+ <div class="row" id="st">
+  <button class="c st" data-d="Cada célula guarda unos 3,000 millones de pares de bases: letras A, T, C y G en un orden específico."><b class="big n" data-n="3000">0</b><small>millones de pares de bases</small></button>
+  <button class="c st" data-d="Los genes son tramos de ADN con instrucciones para fabricar moléculas funcionales, como las proteínas. Se estiman unos 20,000 genes que producen proteínas."><b class="big n" data-n="20000">0</b><small>genes</small></button>
+  <button class="c st" data-d="Tienes 23 pares de cromosomas: 23 vienen de tu madre y 23 de tu padre."><b class="big n" data-n="46">0</b><small>cromosomas</small></button>
+  <button class="c st" data-d="El ADN de una sola célula medido de punta a punta serían unos 2 metros, y cabe en un núcleo de pocas micras."><b class="big">2 m</b><small>de ADN por célula</small></button>
+ </div>
+ <p class="c" id="sd" aria-live="polite">Toca una tarjeta para saber más.</p>
+</div></section>
+
+<section class="pg" data-t="Del cuerpo al ADN"><div class="in">
+ <h2>Del cuerpo al ADN</h2><p class="tip">👆 Desliza el control de abajo para acercarte</p>
+ <div class="c zc"><svg id="zs" viewBox="0 0 200 200" role="img" aria-label="Escena del nivel de zoom"></svg><div aria-live="polite"><h3 id="zn"></h3><b id="zz"></b><p id="zt"></p></div></div>
+ <input type="range" id="zr" min="0" max="5" value="0" aria-label="Nivel de zoom"><div class="zl"><span>Persona</span><span>Par de bases</span></div>
+</div></section>
+
+<section class="pg" data-t="El nucleótido"><div class="in">
+ <h2>El nucleótido</h2><p>Es la unidad del ADN.</p><p class="tip">👆 Toca el círculo, el pentágono o el rectángulo</p>
+ <div class="c"><svg id="nu" viewBox="0 0 520 190" style="width:100%" role="group" aria-label="Nucleótido">
+  <path d="M112 95H190M320 95H388" stroke="#fff" stroke-width="5"/>
+  <g data-k="p" tabindex="0" role="button" aria-label="Grupo fosfato"><circle cx="70" cy="95" r="42" fill="#ff9f43"/><text x="70" y="108" text-anchor="middle" font-family="Orbitron" font-weight="800" font-size="32" fill="#0d0d24">P</text></g>
+  <g data-k="s" tabindex="0" role="button" aria-label="Desoxirribosa"><polygon points="255,38 320,82 295,155 215,155 190,82" fill="#b18cff"/><text x="255" y="108" text-anchor="middle" font-family="Orbitron" font-weight="800" font-size="14" fill="#0d0d24">azúcar</text></g>
+  <g data-k="b" tabindex="0" role="button" aria-label="Base nitrogenada"><rect x="388" y="52" width="100" height="86" rx="22" fill="#3ee0ff"/><text x="438" y="104" text-anchor="middle" font-family="Orbitron" font-weight="800" font-size="24" fill="#0d0d24">A T C G</text></g>
+  <text class="lb" x="70" y="175" text-anchor="middle">Fosfato</text><text class="lb" x="255" y="178" text-anchor="middle">Desoxirribosa</text><text class="lb" x="438" y="170" text-anchor="middle">Base</text></svg>
+  <p id="ni" aria-live="polite" style="margin-bottom:0">Un nucleótido tiene tres componentes: un grupo fosfato, el azúcar desoxirribosa y una base nitrogenada.</p></div>
+ <p>El fosfato de un nucleótido se une al azúcar del siguiente: así se forma cada cadena.</p>
+</div></section>
+
+<section class="pg" data-t="Las cuatro bases"><div class="in">
+ <h2>Las cuatro bases</h2>
+ <p>A–T y C–G, siempre.</p><p class="tip">👆 Toca A, T, C o G para ver su pareja</p>
+ <div class="bt" role="group" aria-label="Elige una base"><button class="A" data-b="A" aria-pressed="true">A</button><button class="T" data-b="T" aria-pressed="false">T</button><button class="C" data-b="C" aria-pressed="false">C</button><button class="G" data-b="G" aria-pressed="false">G</button></div>
+ <div class="c" style="margin-top:14px;text-align:center" aria-live="polite"><svg id="ps" viewBox="0 0 300 110" style="width:100%;max-width:300px;margin:auto"></svg><h3 id="pn" style="margin-top:6px"></h3><p id="pi" style="margin:auto"></p></div>
+ <div class="c" style="margin-top:14px"><svg id="bs" viewBox="0 0 520 190" style="width:100%" role="img" aria-label="Purinas con dos anillos y pirimidinas con uno"></svg><p class="mut" style="margin-bottom:0">Una purina (A, G) siempre se une con una pirimidina (C, T).</p></div>
+ <div class="c" style="margin-top:14px"><h3>Reto: ¿cuál es la pareja?</h3><p class="tip">🎮 Toca la letra que es su pareja</p><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="o" id="gq" style="width:64px;height:64px;font-size:28px"></span><div class="bt" id="ga" style="flex:1;min-width:220px"><button class="A" data-g="A">A</button><button class="T" data-g="T">T</button><button class="C" data-g="C">C</button><button class="G" data-g="G">G</button></div></div><p id="gm" aria-live="polite" style="margin-bottom:0">Racha: 0</p></div>
+</div></section>
+
+<section class="pg" data-t="La doble hélice"><div class="in">
+ <h2>La doble hélice</h2><p class="tip">👆 Arrastra para girarla · toca una esfera de color</p>
+ <div class="row" style="grid-template-columns:minmax(0,.8fr) minmax(0,1fr);align-items:center">
+  <svg id="h5" data-ns viewBox="0 0 360 640" style="width:100%;max-height:58vh;touch-action:pan-y;cursor:grab" role="img" aria-label="Doble hélice interactiva"></svg>
+  <div><div class="c" id="hi" aria-live="polite">Toca un peldaño para ver su par de bases.</div>
+  <p><button class="b" id="sp">Pausar giro</button></p>
+  <p class="mut" style="font-size:15px">Esqueleto azúcar-fosfato por fuera; pares de bases por dentro. Las cadenas son antiparalelas (5′→3′ y 3′→5′). Unos 2 nm de ancho y una vuelta cada ~10 pares.</p></div>
+ </div>
+</div></section>
+
+<section class="pg" data-t="Del ADN a la proteína"><div class="in">
+ <h2>Del ADN a la proteína</h2><p class="tip">⌨️ Escribe A, T, C o G en el cuadro: cambia al instante</p>
+ <p>Escribe una secuencia de hasta 18 letras (A, T, C, G). Verás la cadena complementaria, el ARN mensajero (la T pasa a U) y los aminoácidos.</p>
+ <input type="text" id="in" value="TACCCAAAGGCT" maxlength="18" aria-label="Secuencia de ADN" autocomplete="off" autocapitalize="characters" spellcheck="false">
+ <div class="c" style="margin-top:14px"><b>Cadena 1 (molde)</b><div class="str" id="s1"></div><b>Cadena 2 (complementaria)</b><div class="str" id="s2"></div><b>ARN mensajero</b><div class="str" id="s3"></div><b>Codones y aminoácidos</b><div id="s4" style="margin-top:8px"></div></div>
+ <p class="mut" style="font-size:14px">Con la secuencia del ejemplo, el primer codón es AUG (metionina). Solo se traducen algunos codones comunes; los demás aparecen con “?”.</p>
+</div></section>
+
+<section class="pg" data-t="Cromosomas"><div class="in">
+ <h2>Cromosomas: 23 pares</h2>
+ <p>Heredas 23 cromosomas de cada progenitor. Los pares 1 a 22 son autosomas; el par 23 define el sexo (XX o XY).</p><p class="tip">👆 Toca un par de barras para ver su tamaño</p>
+ <div class="ky" id="ky"></div><p class="c" id="ki" aria-live="polite">Toca un cromosoma.</p>
+ <div class="c" style="margin-top:14px"><svg viewBox="0 0 520 300" style="width:100%" role="img" aria-label="Anatomía de un cromosoma"><g stroke-linecap="round"><path d="M200 40L250 125L190 265M300 40L250 125L310 265" stroke="#0d0d24" stroke-width="40" fill="none"/><path d="M200 40L250 125L190 265M300 40L250 125L310 265" stroke="#ff6fb1" stroke-width="28" fill="none"/></g><circle cx="250" cy="125" r="14" fill="#ffe14d" stroke="#0d0d24" stroke-width="4"/><g fill="#58f0b4" stroke="#0d0d24" stroke-width="3"><circle cx="200" cy="40" r="9"/><circle cx="300" cy="40" r="9"/><circle cx="190" cy="265" r="9"/><circle cx="310" cy="265" r="9"/></g><path class="ln" d="M266 125H350M318 40H350M328 265H350M212 200H130M170 36H130"/><text class="lb" x="356" y="130">Centrómero</text><text class="lb" x="356" y="45">Telómero</text><text class="lb" x="356" y="270">Telómero</text><text class="lb" x="8" y="205">Brazo largo (q)</text><text class="lb" x="8" y="40">Brazo corto (p)</text></svg><p class="mut" style="margin-bottom:0">Tras copiarse el ADN, el cromosoma tiene dos cromátidas hermanas unidas por el centrómero.</p></div>
+</div></section>
+
+<section class="pg" data-t="Empaquetado y copia"><div class="in">
+ <h2>Cómo cabe en la célula</h2><p class="tip">👆 Toca los botones para ver cada nivel</p>
+ <div class="pk" id="pk"></div>
+ <div class="c"><svg id="pv" viewBox="0 0 240 140" style="width:100%;max-height:150px" role="img" aria-label="Nivel de empaquetado"></svg><h3 id="pn2"></h3><p id="pt2" style="margin-bottom:0"></p></div>
+ <h2 style="margin-top:26px">Replicación</h2>
+ <div class="c"><svg viewBox="0 0 560 250" style="width:100%" role="img" aria-label="Horquilla de replicación"><g fill="none" stroke-width="7" stroke-linecap="round"><path d="M20 115H170M20 135H170" stroke="#6f8bff"/><path d="M170 115Q230 60 330 40M170 135Q230 190 330 210" stroke="#6f8bff"/><path d="M215 90Q270 70 330 62M215 160Q270 180 330 188" stroke="#ff6fb1"/></g><polygon points="170,95 215,125 170,155" fill="#58f0b4"/><circle cx="330" cy="62" r="16" fill="#ffe14d"/><circle cx="330" cy="188" r="16" fill="#ffe14d"/><path class="ln" d="M190 95V30M346 62H400M346 188H400M80 118V70"/><text class="lb" x="140" y="22">Helicasa: abre la hélice</text><text class="lb" x="406" y="66">ADN polimerasa</text><text class="lb" x="406" y="192">ADN polimerasa</text><text class="lb" x="20" y="60">ADN original</text><text class="lb s" x="236" y="236">cadenas nuevas, complementarias a las originales</text></svg></div>
+</div></section>
+
+<section class="pg" data-t="Línea del tiempo"><div class="in">
+ <h2>Línea del tiempo</h2><p class="tip">👆 Toca una fecha para abrirla y ver su imagen</p>
+ <details open><summary>1869</summary><svg class='tm' viewBox='0 0 300 120' role='img' aria-label='Célula con núcleo y tubo con nucleína'><ellipse cx='80' cy='55' rx='62' ry='46' fill='#58f0b4'/><circle cx='80' cy='55' r='22' fill='#ff6fb1' stroke='#fff' stroke-width='3'/><path d='M150 55H196' stroke='#fff' stroke-width='3' stroke-dasharray='6 5'/><rect x='214' y='12' width='40' height='86' rx='16' fill='none' stroke='#fff' stroke-width='3'/><rect x='219' y='62' width='30' height='31' rx='11' fill='#fff' opacity='.85'/><text class='lb s' x='80' y='116' text-anchor='middle'>Núcleo</text><text class='lb s' x='234' y='116' text-anchor='middle'>Nucleína</text></svg>Friedrich Miescher aísla la “nucleína” del núcleo de las células.</details>
+ <details><summary>1950</summary><svg class='tm' viewBox='0 0 300 120' role='img' aria-label='Barras: A casi igual a T y C casi igual a G'><text class='lb s' x='150' y='14' text-anchor='middle'>A ≈ T  ·  G ≈ C</text><rect x='45' y='33' width='40' height='62' rx='6' fill='#ff4d6d'/><rect x='100' y='37' width='40' height='58' rx='6' fill='#ffd23f'/><rect x='170' y='55' width='40' height='40' rx='6' fill='#5bea6f'/><rect x='225' y='55' width='40' height='40' rx='6' fill='#3ee0ff'/><g class='lb' text-anchor='middle'><text x='65' y='112'>A</text><text x='120' y='112'>T</text><text x='190' y='112'>G</text><text x='245' y='112'>C</text></g></svg>Erwin Chargaff observa que en el ADN A y T aparecen en la misma cantidad, igual que C y G.</details>
+ <details><summary>1952</summary><svg class='tm' viewBox='0 0 300 120' role='img' aria-label='Patrón de difracción de rayos X'><rect width='300' height='120' rx='10' fill='#050505'/><g fill='#fff' opacity='.85'><circle cx='150' cy='60' r='6'/><circle cx='130' cy='40' r='4'/><circle cx='170' cy='40' r='4'/><circle cx='130' cy='80' r='4'/><circle cx='170' cy='80' r='4'/><circle cx='112' cy='22' r='3'/><circle cx='188' cy='22' r='3'/><circle cx='112' cy='98' r='3'/><circle cx='188' cy='98' r='3'/></g><ellipse cx='150' cy='60' rx='70' ry='48' fill='none' stroke='#fff' stroke-opacity='.35' stroke-width='3'/><ellipse cx='150' cy='60' rx='34' ry='24' fill='none' stroke='#fff' stroke-opacity='.5' stroke-width='3'/><text class='lb s' x='10' y='112'>Difracción de rayos X</text></svg>Rosalind Franklin obtiene la Fotografía 51, una imagen de rayos X del ADN.</details>
+ <details><summary>1953</summary><svg class='tm' viewBox='0 0 300 120' role='img' aria-label='Modelo de doble hélice'><g stroke-width='6' stroke-linecap='round'><path d='M27 40V80M45 32V88M62 39V81M97 39V81M115 32V88M132 40V80M167 39V81M185 32V88M202 39V81M237 39V81M255 32V88M272 40V80' stroke='#ffd23f'/></g><path d='M10 60Q45 5 80 60T150 60T220 60T290 60' fill='none' stroke='#6f8bff' stroke-width='8'/><path d='M10 60Q45 115 80 60T150 60T220 60T290 60' fill='none' stroke='#ff6fb1' stroke-width='8'/></svg>Watson y Crick proponen la estructura de doble hélice.</details>
+ <details><summary>1990 a 2003</summary><svg class='tm' viewBox='0 0 300 120' role='img' aria-label='Fragmentos de secuencia que se ensamblan en un genoma'><rect x='20' y='10' width='120' height='14' rx='7' fill='#ff4d6d'/><rect x='100' y='30' width='130' height='14' rx='7' fill='#3ee0ff'/><rect x='50' y='50' width='120' height='14' rx='7' fill='#5bea6f'/><rect x='170' y='70' width='110' height='14' rx='7' fill='#ffd23f'/><rect x='20' y='98' width='260' height='12' rx='6' fill='#fff' opacity='.85'/><path d='M150 88V94' stroke='#fff' stroke-width='3'/></svg>Proyecto Genoma Humano: se secuencia el genoma humano por primera vez.</details>
+ <details><summary>2022</summary><svg class='tm' viewBox='0 0 300 120' role='img' aria-label='Secuencia con huecos frente a secuencia completa'><text class='lb s' x='20' y='20'>Antes: con huecos</text><rect x='20' y='28' width='260' height='22' rx='8' fill='#6f8bff'/><g fill='#101659'><rect x='70' y='26' width='10' height='26'/><rect x='150' y='26' width='10' height='26'/><rect x='220' y='26' width='10' height='26'/></g><text class='lb s' x='20' y='76'>T2T: completa</text><rect x='20' y='84' width='260' height='22' rx='8' fill='#5bea6f'/></svg>El consorcio T2T publica la primera secuencia completa del genoma humano, sin huecos.</details>
+</div></section>
+
+<section class="pg" data-t="Datos y conclusión"><div class="in">
+ <h2>Datos curiosos</h2><p class="tip">👆 Toca una tarjeta para voltearla</p>
+ <div class="row">
+  <button class="fc"><span class="f1"><b class="big">99.9%</b>del ADN es igual entre dos personas.</span><span class="f2">Las diferencias, aunque pocas, explican buena parte de la variación entre personas.</span></button>
+  <button class="fc"><span class="f1"><b class="big">1–2%</b>del genoma codifica proteínas.</span><span class="f2">El resto incluye zonas que regulan cuándo y cómo se usan los genes.</span></button>
+  <button class="fc"><span class="f1"><b class="big">4 letras</b>A, T, C y G.</span><span class="f2">Con solo esas cuatro bases se escribe todo el código genético.</span></button>
+ </div>
+ <h2>Conclusión</h2>
+ <p>El ADN almacena y transmite la información genética. Su doble hélice y el orden de sus cuatro nucleótidos conservan las instrucciones para el desarrollo y funcionamiento del organismo, y ayudan a entender la herencia y la diversidad de los seres vivos.</p>
+ <p class="mut" style="font-size:14px"><b>Fuentes:</b> NHGRI, A Brief Guide to Genomics · NHGRI, DNA Fact Sheet · NIH, Base Pair · NIH, First Complete Sequence of a Human Genome.</p>
+ <p><button class="b" data-go="0">Volver a la portada</button></p>
+</div></section>
+
+</div></div>
+<nav class="bar" aria-label="Navegación del libro"><i id="pr"></i><button id="pv0" aria-label="Página anterior">‹</button><button id="mn">Índice</button><span id="pc"></span><button id="nx" aria-label="Página siguiente">›</button></nav>
+<div id="menu" role="dialog" aria-label="Índice"><div id="ml"></div></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const COL={A:'#ff4d6d',T:'#ffd23f',C:'#3ee0ff',G:'#5bea6f',U:'#c792ff'},K={A:'T',T:'A',C:'G',G:'C'};
+const NM={A:'Adenina',T:'Timina',C:'Citosina',G:'Guanina'};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pgs=$$('.pg'),N=pgs.length;let cur=0;
+pgs.forEach((p,i)=>p.style.zIndex=N-i);
+/* navegación */
+let vt;function vis(){pgs.forEach((p,i)=>p.style.visibility=(i===cur||i===cur+1)?'visible':'hidden')}
+function flip(i,f){const p=pgs[i];p.style.visibility='visible';p.style.zIndex=100;p.classList.toggle('fl',f);setTimeout(()=>p.style.zIndex=f?i:N-i,950)}
+function go(n){n=Math.max(0,Math.min(N-1,n));if(n===cur)return;const d=n>cur?1:-1;let i=cur;
+ (function st(){if(d>0){flip(i,true);i++}else{i--;flip(i,false)}if(i!==n)setTimeout(st,110)})();
+ cur=n;upd();clearTimeout(vt);vt=setTimeout(vis,2600)}
+function upd(){pgs.forEach((p,i)=>{p.inert=i!==cur;if(i===cur)p.querySelector('.in').scrollTop=0});
+ $('#pc').textContent=(cur+1)+' / '+N;$('#pr').style.width=((cur+1)/N*100)+'%';
+ $('#pv0').disabled=cur===0;$('#nx').disabled=cur===N-1;if(cur===1)counters()}
+$('#pv0').onclick=()=>go(cur-1);$('#nx').onclick=()=>go(cur+1);
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(+g.dataset.go)});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.target.type!=='range')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);if(e.key==='Escape')$('#menu').classList.remove('on')});
+$('#ml').innerHTML=pgs.map((p,i)=>`<button data-m="${i}">${i+1}. ${p.dataset.t}</button>`).join('');
+$('#mn').onclick=()=>$('#menu').classList.add('on');
+$('#menu').onclick=e=>{const b=e.target.closest('[data-m]');if(b)go(+b.dataset.m);$('#menu').classList.remove('on')};
+let sx,sy,ns=false;const bk=$('#bk');
+bk.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;sx=e.clientX;sy=e.clientY;ns=!!e.target.closest('[data-ns],input')});
+bk.addEventListener('pointerup',e=>{if(e.pointerType==='mouse'||ns||sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)go(cur+(dx<0?1:-1))});
+/* hélice */
+const S='ATCGACTGAGTCCATG'.split('');let ht=.6,sel=-1,spin=!reduce,pause=0;
+function draw(sv,t,se){let r='',d=[],p1=[],p2=[];
+ for(let i=0;i<16;i++){const a=t+i*.6,x1=180+96*Math.cos(a),x2=360-x1,y=34+i*38,z=Math.sin(a);
+  p1.push(x1.toFixed(1)+' '+y);p2.push(x2.toFixed(1)+' '+y);
+  r+=`<line data-i="${i}" x1="${x1.toFixed(1)}" y1="${y}" x2="${x2.toFixed(1)}" y2="${y}" stroke="${se===i?'#fff':'#9fb3ff'}" stroke-opacity=".6" stroke-width="${se===i?11:6}" stroke-linecap="round"/>`;
+  d.push({x:x1,y,z,l:S[i],i},{x:x2,y,z:-z,l:K[S[i]],i})}
+ d.sort((a,b)=>a.z-b.z);
+ let o=`<path d="M${p1.join('L')}" fill="none" stroke="#6f8bff" stroke-width="7" stroke-opacity=".8"/><path d="M${p2.join('L')}" fill="none" stroke="#ff6fb1" stroke-width="7" stroke-opacity=".85"/>`+r;
+ for(const e of d){const R=17*(.82+.22*e.z);
+  o+=`<g data-i="${e.i}"><circle cx="${e.x.toFixed(1)}" cy="${e.y}" r="${R.toFixed(1)}" fill="${COL[e.l]}" stroke="${se===e.i?'#fff':'#0d0d24'}" stroke-width="3"/><text x="${e.x.toFixed(1)}" y="${(e.y+R*.36).toFixed(1)}" text-anchor="middle" font-family="Orbitron" font-weight="800" font-size="${(R*1.05).toFixed(1)}" fill="#0d0d24">${e.l}</text></g>`}
+ sv.innerHTML=o}
+const h0=$('#h0'),h5=$('#h5');draw(h0,.6);draw(h5,ht,sel);
+let lt=0;(function f(ms){if(!reduce&&!document.hidden&&ms-lt>40){lt=ms;if(cur===0)draw(h0,ms/1400);if(cur===5&&spin&&ms>pause){ht+=.03;draw(h5,ht,sel)}}requestAnimationFrame(f)})(0);
+let dg=false,lx=0,mv=0;
+h5.addEventListener('pointerdown',e=>{dg=true;lx=e.clientX;mv=0;pause=performance.now()+3000;h5.style.cursor='grabbing'});
+h5.addEventListener('pointermove',e=>{if(!dg)return;const dx=e.clientX-lx;lx=e.clientX;mv+=Math.abs(dx);ht+=dx*.015;draw(h5,ht,sel)});
+addEventListener('pointerup',e=>{if(!dg)return;dg=false;h5.style.cursor='grab';pause=performance.now()+3000;if(mv<6){const el=document.elementFromPoint(e.clientX,e.clientY),g=el&&el.closest('[data-i]');if(g&&h5.contains(g)){sel=+g.dataset.i;const l=S[sel],n=l==='A'||l==='T'?2:3;draw(h5,ht,sel);
+ $('#hi').innerHTML=`<b>Par ${sel+1}</b><div class="str"><span class="o ${l}">${l}</span><span class="o ${K[l]}">${K[l]}</span></div>${NM[l]} + ${NM[K[l]]}: ${n} puentes de hidrógeno.`}}});
+$('#sp').onclick=e=>{spin=!spin;e.target.textContent=spin?'Pausar giro':'Girar'};
+/* contadores */
+let cdone=false;function counters(){if(cdone)return;cdone=true;$$('.n').forEach(el=>{const n=+el.dataset.n,t0=performance.now();(function f(t){const k=reduce?1:Math.min(1,(t-t0)/1400);el.textContent=Math.round(n*(1-Math.pow(1-k,3))).toLocaleString('es-MX');if(k<1)requestAnimationFrame(f)})(t0)})}
+$('#st').onclick=e=>{const b=e.target.closest('.st');if(b)$('#sd').textContent=b.dataset.d};
+/* zoom */
+const Z=[['Persona','~37 billones de células','Tu cuerpo tiene billones de células y casi todas llevan una copia de tu ADN.','<circle cx="100" cy="45" r="28" fill="#ff6fb1"/><rect x="60" y="80" width="80" height="100" rx="34" fill="#3ee0ff"/>'],
+['Célula','10 a 100 µm','En el núcleo de la célula está casi todo tu ADN.','<ellipse cx="100" cy="100" rx="88" ry="76" fill="#58f0b4"/><circle cx="100" cy="100" r="34" fill="#ff6fb1"/>'],
+['Núcleo','pocas micras','Guarda los 46 cromosomas.','<circle cx="100" cy="100" r="80" fill="#ff6fb1"/><path d="M60 70q22 38 0 60M100 50q22 50 0 100M140 74q-22 30 0 54" stroke="#0d0d24" stroke-width="8" fill="none"/>'],
+['Cromosoma','ADN muy compactado','El ADN se enrolla con proteínas hasta formar esta estructura.','<path d="M60 20L140 180M140 20L60 180" stroke="#ffe14d" stroke-width="34" stroke-linecap="round"/>'],
+['Doble hélice','~2 nm de ancho','Dos cadenas de nucleótidos enrolladas en espiral.','<path d="M60 10C150 50 50 90 140 130S60 170 100 195M140 10C50 50 150 90 60 130S140 170 100 195" stroke="#6f8bff" stroke-width="12" fill="none"/>'],
+['Par de bases','~0.34 nm entre pares','Dos bases complementarias unidas por puentes de hidrógeno.','<circle cx="55" cy="100" r="42" fill="#ff4d6d"/><circle cx="145" cy="100" r="42" fill="#ffd23f"/><text x="55" y="112" text-anchor="middle" font-family="Orbitron" font-weight="800" font-size="34" fill="#0d0d24">A</text><text x="145" y="112" text-anchor="middle" font-family="Orbitron" font-weight="800" font-size="34" fill="#0d0d24">T</text>']];
+function zoom(i){const z=Z[i];$('#zs').innerHTML=`<g>${z[3]}</g>`;$('#zn').textContent=z[0];$('#zz').textContent=z[1];$('#zt').textContent=z[2]}
+$('#zr').oninput=e=>zoom(+e.target.value);zoom(0);
+/* nucleótido */
+const NI={p:'Grupo fosfato: une un nucleótido con el siguiente y forma, con el azúcar, el esqueleto de la hélice.',s:'Desoxirribosa: el azúcar del ADN (en el ARN el azúcar es ribosa).',b:'Base nitrogenada: A, T, C o G. Es la parte que lleva la información.'};
+function nsel(e){const g=e.target.closest('[data-k]');if(!g)return;if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;$$('#nu [data-k]').forEach(x=>x.style.filter='');g.style.filter='drop-shadow(0 0 8px #fff)';$('#ni').textContent=NI[g.dataset.k]}
+$('#nu').addEventListener('click',nsel);$('#nu').addEventListener('keydown',nsel);
+/* bases */
+function pair(b){const c=K[b],n=b==='A'||b==='T'?2:3;let h='';
+ for(let i=0;i<n;i++){const y=55+(i-(n-1)/2)*15;h+=`<line x1="98" y1="${y}" x2="202" y2="${y}" stroke="#fff" stroke-width="4" stroke-dasharray="7 6"/>`}
+ const o=(x,l)=>`<circle cx="${x}" cy="55" r="44" fill="${COL[l]}"/><text x="${x}" y="70" text-anchor="middle" font-family="Orbitron" font-weight="800" font-size="40" fill="#0d0d24">${l}</text>`;
+ $('#ps').innerHTML=o(52,b)+h+o(248,c);$('#pn').textContent=NM[b]+' + '+NM[c];$('#pi').textContent=b+' y '+c+' se unen con '+n+' puentes de hidrógeno.';
+ $$('.bt[role=group] button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.b===b))}
+$$('.bt[role=group] button').forEach(x=>x.onclick=()=>pair(x.dataset.b));pair('A');
+const pg=(x,y,r,n,o)=>Array.from({length:n},(_,i)=>{const a=o+i*2*Math.PI/n;return (x+r*Math.cos(a)).toFixed(1)+','+(y+r*Math.sin(a)).toFixed(1)}).join(' ');
+let bsv='';[['A',60,1],['G',190,1],['C',340,0],['T',450,0]].forEach(([l,x,d])=>{bsv+=`<polygon points="${pg(x,90,34,6,Math.PI/6)}" fill="${COL[l]}"/>`;if(d)bsv+=`<polygon points="${pg(x+46,90,26,5,0)}" fill="${COL[l]}"/>`;bsv+=`<text x="${x}" y="101" text-anchor="middle" font-family="Orbitron" font-weight="800" font-size="26" fill="#0d0d24">${l}</text><text class="lb" x="${x+(d?20:0)}" y="160" text-anchor="middle">${NM[l]}</text>`});
+$('#bs').innerHTML=bsv+'<text class="lb s" x="125" y="25" text-anchor="middle">Purinas: 2 anillos</text><text class="lb s" x="395" y="25" text-anchor="middle">Pirimidinas: 1 anillo</text>';
+/* reto */
+let q='A',rc=0;const rnd=()=>{q='ATCG'[Math.floor(Math.random()*4)];$('#gq').className='o '+q;$('#gq').textContent=q};rnd();
+$('#ga').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;if(b.dataset.g===K[q]){rc++;$('#gm').textContent=`¡Correcto! ${q}–${K[q]}. Racha: ${rc}`}else{rc=0;$('#gm').textContent=`Casi: la pareja de ${q} es ${K[q]}. Racha: 0`}setTimeout(rnd,900)};
+/* ARN */
+const AA={AUG:'Met',UUU:'Phe',GGU:'Gly',GCU:'Ala',AAA:'Lys',GAA:'Glu',CAU:'His',CCU:'Pro',UAU:'Tyr',ACU:'Thr',GUU:'Val',UGA:'Stop'};
+const inp=$('#in'),orb=a=>a.map(l=>`<span class="o ${l}">${l}</span>`).join('');
+function gen(){const s=inp.value.toUpperCase().replace(/[^ATCG]/g,'').split(''),c=s.map(l=>K[l]),m=c.map(l=>l==='T'?'U':l);
+ $('#s1').innerHTML=orb(s);$('#s2').innerHTML=orb(c);$('#s3').innerHTML=orb(m);
+ let h='';for(let i=0;i+2<m.length;i+=3){const k=m.slice(i,i+3).join('');h+=`<span class="cd">${k}<small>${AA[k]||'?'}</small></span>`}$('#s4').innerHTML=h||'<span class="mut">Escribe al menos 3 letras.</span>'}
+inp.oninput=gen;gen();
+/* cromosomas */
+const MB=[248,242,198,190,181,171,159,145,138,134,135,133,114,107,102,90,83,80,59,64,47,51,156];
+$('#ky').innerHTML=MB.map((m,i)=>{const h=Math.round(m*.7);return `<button class="k" data-c="${i}" aria-label="Par ${i+1}"><i style="height:${h}px"></i><i style="height:${h}px"></i></button>`}).join('');
+$('#ky').onclick=e=>{const b=e.target.closest('.k');if(!b)return;$$('.k').forEach(x=>x.classList.remove('on'));b.classList.add('on');const i=+b.dataset.c;$('#ki').textContent=i<22?`Par ${i+1}: unos ${MB[i]} millones de bases.`:'Par 23 (cromosomas sexuales): el X mide ~156 millones de bases y el Y ~57 millones. Son XX o XY.'};
+/* empaquetado */
+const PK=[['ADN desnudo','La doble hélice libre, de unos 2 nm de ancho.','<path d="M10 70Q35 20 60 70T110 70T160 70T210 70" stroke="#6f8bff" stroke-width="8" fill="none"/>'],
+['Nucleosomas','El ADN se enrolla en proteínas llamadas histonas, como cuentas en un collar.','<path d="M10 70H230" stroke="#6f8bff" stroke-width="5"/><g fill="#ffe14d"><circle cx="50" cy="70" r="20"/><circle cx="110" cy="70" r="20"/><circle cx="170" cy="70" r="20"/></g>'],
+['Cromatina','Los nucleosomas se enrollan en una fibra más gruesa.','<path d="M20 80c15-45 15 45 30 0s15 45 30 0 15 45 30 0 15 45 30 0 15 45 30 0 15 45 30 0" stroke="#ff6fb1" stroke-width="16" fill="none" stroke-linecap="round"/>'],
+['Cromosoma','Al dividirse la célula, la cromatina se compacta al máximo.','<path d="M85 25L120 70L80 115M155 25L120 70L160 115" stroke="#58f0b4" stroke-width="24" fill="none" stroke-linecap="round"/>']];
+$('#pk').innerHTML=PK.map((p,i)=>`<button data-p="${i}" aria-pressed="${i===0}">${i+1}. ${p[0]}</button>`).join('');
+function pk(i){$('#pv').innerHTML=PK[i][2];$('#pn2').textContent=PK[i][0];$('#pt2').textContent=PK[i][1];$$('#pk button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}
+$('#pk').onclick=e=>{const b=e.target.closest('[data-p]');if(b)pk(+b.dataset.p)};pk(0);
+/* tarjetas */
+$$('#st .st,.fc,.k:first-child,#nx').forEach(x=>x.classList.add('pulse'));document.addEventListener('click',e=>{const p=e.target.closest('.pulse');if(p)p.classList.remove('pulse')},true);
+$$('.fc').forEach(b=>b.onclick=()=>b.classList.toggle('on'));vis();
+upd();
+</script></body></html>
